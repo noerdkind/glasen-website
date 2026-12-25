@@ -12,180 +12,594 @@
   font-display: swap;
 }
 
+/* noerdkind palette, with the surfaces of the app: work, rest and paused. */
 :root {
   --ink: #0f1f24;
   --bone: #fbf7f0;
+  --petrol: #00576e;
   --petrol-light: #b6d3cf;
-  --petrol-deep: #00576e;
   --work: #b5603a;
-  --sand: #d2c5b0;
-  --rest: var(--petrol-deep);
-  --line: rgb(251 247 240 / 14%);
-  --card: rgb(251 247 240 / 6%);
-  color-scheme: dark;
+  --oak: #e8c9a0;
+  --sand: #e7ddcd;
+  --sand-dark: #5a4f3c;
+  --gutter: max(1.25rem, (100vw - 70rem) / 2);
+  color-scheme: light;
 }
 
 * {
   box-sizing: border-box;
+  min-width: 0;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
-  background: var(--ink);
-  color: var(--bone);
-  font: 400 1.0625rem/1.6 "DM Sans", system-ui, sans-serif;
+  background: var(--bone);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 "DM Sans", system-ui, sans-serif;
   overflow-wrap: break-word;
 }
 
-header,
-main,
-footer {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem;
-}
-
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--bone);
-  font: 700 1.25rem/1 "Montserrat", sans-serif;
-  text-decoration: none;
-}
-
-.brand img {
-  width: 2.25rem;
-  height: 2.25rem;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-}
-
-nav a {
-  padding: 0.5rem 0;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
-  color: var(--petrol-light);
+  color: inherit;
   text-underline-offset: 0.2em;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--bone);
-  outline-offset: 3px;
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
-[aria-current="page"] {
-  color: var(--bone);
-  font-weight: 600;
+a:focus-visible {
+  outline: 2px solid;
+  outline-offset: 3px;
 }
 
 h1,
 h2 {
+  margin: 0;
   font-family: "Montserrat", sans-serif;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  margin: 1.5rem 0 1rem;
-  font-size: clamp(2rem, 8vw, 3rem);
+  font-size: clamp(2.125rem, 4.6vw, 3.5rem);
 }
 
 h2 {
-  margin: 2.5rem 0 0.5rem;
-  font-size: 1.375rem;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
 }
 
-.lead {
-  color: var(--sand);
-  font-size: 1.25rem;
-}
-
-/* A Tabata workout drawn to scale: 20 s work, 10 s rest, eight rounds, no rest after the last one. */
-.workout {
-  display: flex;
-  gap: 3px;
-  height: 4.5rem;
-  margin: 2rem 0 0.75rem;
-}
-
-.workout i {
-  flex: 1;
-  border-radius: 3px;
-  background: var(--rest);
-}
-
-.workout i:nth-child(odd) {
-  flex: 2;
-  background: var(--work);
-}
-
-.caption {
-  margin: 0;
-  color: var(--sand);
-}
-
-.faq h2 {
-  margin-top: 0;
-  font-size: 1.125rem;
-}
-
-.faq section {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.faq p {
-  margin: 0;
-}
-
-.contact {
-  margin: 2rem 0;
-  padding: 1.25rem;
-  border-radius: 8px;
-  background: var(--card);
-}
-
-.contact p {
-  margin: 0;
+p {
+  max-width: 36rem;
+  margin: 1rem 0 0;
 }
 
 address {
   font-style: normal;
 }
 
-/* Missing details. No page may go online while one of these is left. */
+/* Missing details. Fill them in before the pages are used in App Store Connect. */
 mark {
+  white-space: nowrap;
   padding: 0.1em 0.35em;
   border-radius: 4px;
-  background: #e8c9a0;
+  background: var(--oak);
   color: var(--ink);
   font-weight: 600;
 }
 
+header,
 footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin-top: 2rem;
-  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 1rem var(--gutter);
 }
 
+header {
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font: 700 1.25rem/1 "Montserrat", sans-serif;
+  text-decoration: none;
+}
+
+/* Keeps the petrol icon visible on the petrol rest surface. */
+.brand img {
+  border-radius: 9px;
+  box-shadow: 0 0 0 1.5px var(--bone);
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a,
 footer a {
-  padding: 0.5rem 0;
+  padding: 0.6rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover,
+footer a:hover,
+[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+footer {
+  padding-block: 1.5rem;
+  background: var(--ink);
+  color: var(--bone);
+}
+
+/*
+ * The hero runs a Tabata workout like the app does: 8 rounds of 20 s work and 10 s rest, no rest after the last.
+ * One animated number, --t, is the position in seconds. Everything shown is computed from it, so no script is needed.
+ * It starts at second 65 (round 3, 15 s left). Browsers without these functions show that moment as a still.
+ */
+@property --t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 65;
+}
+
+@property --left {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 15;
+}
+
+@property --total-left {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 165;
+}
+
+@property --minutes {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 2;
+}
+
+@property --round {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 3;
+}
+
+@keyframes workout {
+  from {
+    --t: 0;
+  }
+  to {
+    --t: 230;
+  }
+}
+
+.hero {
+  --is-work: 1;
+  --done: 0.25;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
+  background-color: var(--work);
+  color: var(--bone);
+}
+
+.hero header {
+  grid-column: 1 / -1;
+}
+
+.intro {
+  align-self: center;
+  padding: 2rem 0 4rem var(--gutter);
+}
+
+/* Bone on the work surface has a contrast of 4.2 : 1, so text there has to be large and bold. */
+.intro p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.hero nav a {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.demo {
+  align-self: center;
+  padding: 2rem var(--gutter) 4rem 0;
+}
+
+.demo p {
+  max-width: none;
+  margin: 0;
+}
+
+.rounds {
+  display: flex;
+  gap: 5px;
+}
+
+.rounds i,
+.progress {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgb(from currentcolor r g b / 25%);
+}
+
+.rounds i::before,
+.progress i {
+  content: "";
+  display: block;
+  width: calc(100% * clamp(0, (var(--t) - 30 * var(--i)) / 30, 1));
+  height: 100%;
+  background: currentcolor;
+}
+
+.rounds i:last-child::before {
+  width: calc(100% * clamp(0, (var(--t) - 210) / 20, 1));
+}
+
+.demo .status {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.round::after {
+  counter-reset: round var(--round);
+  content: counter(round) " / 8";
+}
+
+.total::after {
+  counter-reset: minutes var(--minutes) seconds calc(var(--total-left) - 60 * var(--minutes));
+  content: counter(minutes) ":" counter(seconds, decimal-leading-zero);
+}
+
+.demo .phase {
+  display: grid;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  font: 800 clamp(2.25rem, 4.4vw, 3.25rem) / 1 "Montserrat", sans-serif;
+}
+
+.phase b {
+  display: flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  gap: 0.25em;
+  font-weight: inherit;
+}
+
+.phase svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.phase .is-work {
+  opacity: var(--is-work);
+}
+
+.phase .is-rest {
+  opacity: calc(1 - var(--is-work));
+  color: var(--petrol-light);
+}
+
+.phase .is-paused {
+  visibility: hidden;
+}
+
+.demo .digits {
+  margin: 0.06em 0 0 -0.03em;
+  font: 800 clamp(11rem, 25vw, 19rem) / 0.86 "Montserrat", sans-serif;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.digits::before {
+  counter-reset: left var(--left);
+  content: counter(left);
+}
+
+.progress {
+  height: 16px;
+  margin-top: 1.25rem;
+}
+
+.progress i {
+  width: calc(100% * var(--done));
+}
+
+.toggle {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+  margin-top: 1.5rem;
+  border-radius: 8px;
+  background: var(--bone);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggle span::before {
+  content: "Pause";
+}
+
+.toggle:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@supports (width: calc(1px * round(up, 1.5, 1))) and (color: rgb(from red r g b)) and selector(:has(a)) {
+  .hero {
+    --second: mod(var(--t), 30);
+    --is-work: clamp(0, round(up, (20 - var(--second)) / 20, 1), 1);
+    --phase-left: calc(30 - var(--second) - 10 * var(--is-work));
+    --left: round(up, var(--phase-left), 1);
+    --done: calc(1 - var(--phase-left) / (10 + 10 * var(--is-work)));
+    --total-left: round(up, 230 - var(--t), 1);
+    --minutes: round(down, var(--total-left) / 60, 1);
+    --round: calc(1 + round(down, var(--t) / 30, 1));
+    background-color: color-mix(in srgb, var(--work) calc(100% * var(--is-work)), var(--petrol));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      animation: workout 230s steps(4600) -65s infinite;
+    }
+
+    .toggle {
+      display: flex;
+    }
+  }
+
+  .hero:has(.toggle :checked) {
+    background: repeating-linear-gradient(135deg, rgb(15 31 36 / 5%) 0 16px, transparent 16px 32px) var(--sand);
+    color: var(--ink);
+    animation-play-state: paused;
+  }
+
+  .hero:has(.toggle :checked) .digits {
+    color: #7d6e54;
+  }
+
+  .hero:has(.toggle :checked) :is(.is-work, .is-rest) {
+    visibility: hidden;
+  }
+
+  .hero:has(.toggle :checked) .is-paused {
+    visibility: visible;
+  }
+
+  .hero:has(.toggle :checked) .toggle {
+    background: var(--work);
+    color: var(--bone);
+  }
+
+  .hero:has(.toggle :checked) .toggle span::before {
+    content: "Weiter";
+  }
+}
+
+/* Start page sections */
+.band {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 7vw, 6rem);
+  padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+}
+
+.band > img {
+  width: 100%;
+  max-width: 19rem;
+  border-radius: 2.25rem;
+}
+
+.setup {
+  grid-template-columns: 19rem minmax(0, 1fr);
+}
+
+.presets {
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.presets li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-bottom: 1.5rem;
+}
+
+.presets h3,
+.presets p {
+  grid-column: 1;
+  margin: 0;
+}
+
+.presets h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.presets p {
+  color: var(--sand-dark);
+}
+
+.presets strong {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  font: 700 2rem/1 "Montserrat", sans-serif;
+}
+
+/* One block per phase; all three workouts share the same time scale. */
+.bar {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 2px;
+  height: 2.5rem;
+  margin-top: 0.6rem;
+}
+
+.bar i {
+  flex-basis: 0;
+  border-radius: 2px;
+}
+
+.bar .p {
+  background: var(--oak);
+}
+
+.bar .w {
+  background: var(--work);
+}
+
+.bar .r {
+  background: var(--petrol);
+}
+
+.sound {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  background: var(--petrol);
+  color: var(--bone);
+}
+
+dl {
+  margin: 0;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.75rem;
+  padding-block: 1.25rem;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  display: contents;
+}
+
+/* The tones at their real length (4.2 s wide) and pitch (523 to 1760 Hz, logarithmic). */
+.lane {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 4rem;
+  margin-top: 1.5rem;
+  border-bottom: 1px solid rgb(251 247 240 / 30%);
+}
+
+.lane i {
+  position: absolute;
+  height: 10px;
+  margin-bottom: 4px;
+  border-radius: 3px;
+  background: var(--oak);
+  transform: translateY(-2px);
+}
+
+.during {
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  background: repeating-linear-gradient(135deg, rgb(15 31 36 / 5%) 0 16px, transparent 16px 32px) var(--sand);
+}
+
+/* Help, privacy policy and legal notice */
+.page {
+  max-width: calc(40rem + 2 * var(--gutter));
+  flex: 1;
+  width: 100%;
+  padding: clamp(2rem, 6vw, 5rem) var(--gutter) 5rem;
+}
+
+.page h2 {
+  margin-top: 2.75rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.page p,
+.page address {
+  max-width: 40rem;
+  margin-top: 0.5rem;
+}
+
+.page .lead {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.page p a {
+  color: var(--petrol);
+}
+
+@media (max-width: 52rem) {
+  .hero,
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro {
+    padding: 1rem var(--gutter) 1.5rem;
+  }
+
+  .demo {
+    align-self: start;
+    width: 100%;
+    max-width: 34rem;
+    padding: 1rem var(--gutter) 3rem;
+  }
+
+  .demo .digits {
+    font-size: clamp(9rem, 52vw, 17rem);
+  }
+
+  .band > img {
+    max-width: 16rem;
+    margin-inline: auto;
+  }
+
+  .setup > img {
+    order: 1;
+  }
 }
