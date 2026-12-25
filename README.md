@@ -12,7 +12,9 @@ Static pages for the iPhone app Glasen: start page, support, privacy policy and 
 
 2. Make the repository public. GitHub Free serves Pages only from public repositories.
 3. Turn on Pages under Settings → Pages: deploy from a branch, `main`, `/ (root)`.
-4. Enter the URLs of `support.html` and `datenschutz.html` in App Store Connect.
+4. Check that the pages load, then enter their URLs in App Store Connect:
+   - Support URL: <https://noerdkind.github.io/glasen-website/support.html>
+   - Privacy policy URL: <https://noerdkind.github.io/glasen-website/datenschutz.html>
 
 ## Fonts
 
