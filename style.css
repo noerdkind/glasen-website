@@ -496,49 +496,6 @@ footer {
   background: var(--petrol);
 }
 
-.sound {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  background: var(--petrol);
-  color: var(--bone);
-}
-
-dl {
-  margin: 0;
-}
-
-dl > div {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 0.75rem;
-  padding-block: 1.25rem;
-}
-
-dt {
-  font-weight: 700;
-}
-
-dd {
-  display: contents;
-}
-
-/* The tones at their real length (4.2 s wide) and pitch (523 to 1760 Hz, logarithmic). */
-.lane {
-  position: relative;
-  grid-column: 1 / -1;
-  height: 4rem;
-  margin-top: 1.5rem;
-  border-bottom: 1px solid rgb(251 247 240 / 30%);
-}
-
-.lane i {
-  position: absolute;
-  height: 10px;
-  margin-bottom: 4px;
-  border-radius: 3px;
-  background: var(--oak);
-  transform: translateY(-2px);
-}
-
 .during {
   grid-template-columns: minmax(0, 1fr) 19rem;
   background: repeating-linear-gradient(135deg, rgb(15 31 36 / 5%) 0 16px, transparent 16px 32px) var(--sand);
