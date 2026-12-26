@@ -7,10 +7,10 @@
     <meta name="description" content="Intervall-Timer für HIIT, Tabata und Zirkeltraining. Kostenlos, ohne Konto und ohne Werbung, für iPhones ab iOS 26.">
     <meta name="theme-color" content="#b5603a">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <div class="hero">
+  <body class="home">
     <header>
       <a class="brand" href="index.html"><img src="icon.svg" alt="" width="36" height="36">Glasen</a>
       <nav aria-label="Hauptnavigation">
@@ -18,12 +18,14 @@
         <a href="datenschutz.html">Datenschutz</a>
       </nav>
     </header>
-      <main class="intro">
-        <h1>Ein Intervall-Timer, den du auch von der Matte aus lesen kannst.</h1>
-        <p>Glasen zählt Work, Rest und Runden für HIIT, Tabata und Zirkeltraining.</p>
-        <p>Kostenlos, für iPhones ab iOS 26. <mark>[Link zum App Store]</mark></p>
-      </main>
-      <div class="demo">
+    <main>
+      <div class="hero">
+        <div class="intro">
+          <h1>Ein Intervall-Timer, den du auch von der Matte aus lesen kannst.</h1>
+          <p>Glasen zählt Work, Rest und Runden für HIIT, Tabata und Zirkeltraining.</p>
+          <p>Kostenlos, für iPhones ab iOS 26. <mark>[Link zum App Store]</mark></p>
+        </div>
+        <div class="demo">
         <div aria-hidden="true">
           <div class="rounds"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
           <p class="status"><span class="round">Runde </span><span class="total">Gesamt </span></p>
@@ -32,13 +34,13 @@
           <div class="progress"><i></i></div>
         </div>
         <label class="toggle"><input type="checkbox" aria-label="Beispiel-Timer anhalten"><span aria-hidden="true"></span></label>
+        </div>
       </div>
-    </div>
 
     <section class="band setup">
       <img src="images/setup.webp" width="640" height="1391" loading="lazy" alt="Einstellungen in Glasen: Vorlagen, Work, Rest, Runden, Vorbereitung und die Gesamtdauer von 4 Minuten">
       <div>
-        <h2>Drei Vorlagen, oder deine eigenen Zeiten</h2>
+        <h2>Drei Vorlagen oder eigene Zeiten</h2>
         <ul class="presets">
             <li>
               <h3>Tabata</h3>
@@ -59,19 +61,22 @@
               <div class="bar" style="width:100.0%" aria-hidden="true"><i class="p" style="flex-grow:10"></i><i class="w" style="flex-grow:60"></i><i class="r" style="flex-grow:30"></i><i class="w" style="flex-grow:60"></i><i class="r" style="flex-grow:30"></i><i class="w" style="flex-grow:60"></i><i class="r" style="flex-grow:30"></i><i class="w" style="flex-grow:60"></i><i class="r" style="flex-grow:30"></i><i class="w" style="flex-grow:60"></i><i class="r" style="flex-grow:30"></i><i class="w" style="flex-grow:60"></i></div>
             </li>
         </ul>
-        <p>Der helle Streifen am Anfang sind 10 Sekunden Vorbereitung. Nach der letzten Runde ist Schluss, ohne Rest-Phase.</p>
-        <p>Selbst einstellen kannst du Work von 5 Sekunden bis 10 Minuten, Rest von 0 bis 5 Minuten, 1 bis 30 Runden und bis zu eine Minute Vorbereitung. Beim nächsten Öffnen stehen deine letzten Werte noch da.</p>
+        <p class="legend"><i class="p"></i>10 s Vorbereitung <i class="w"></i>Work <i class="r"></i>Rest</p>
+        <p>Alle vier Werte kannst du auch selbst einstellen. Glasen merkt sie sich bis zum nächsten Mal.</p>
       </div>
     </section>
 
-    <section class="band during">
+    <section class="band facts">
+      <div>
+        <h2>Töne und Vibration</h2>
+        <p>Vor jedem Wechsel hörst du 3, 2, 1, dazu vibriert das iPhone. Deine Musik läuft weiter und wird nur kurz leiser. Signale gibt es nur, solange die App geöffnet ist.</p>
+      </div>
       <div>
         <h2>Kein Konto, keine Werbung</h2>
-        <p>Deine Zeiten bleiben auf dem iPhone. Einzelheiten stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        <p>Töne und Vibration kündigen jeden Wechsel an, solange die App geöffnet ist. Deine Musik läuft dabei weiter.</p>
+        <p>Auch kein Tracking: Deine Zeiten bleiben auf dem iPhone. Einzelheiten stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </div>
-      <img src="images/rest.webp" width="640" height="1391" loading="lazy" alt="Rest-Phase in Glasen: noch 7 Sekunden in Runde 3 von 8, darunter die Tasten Überspringen, Beenden und Pause">
     </section>
+    </main>
     <footer>
       <a href="support.html">Hilfe</a>
       <a href="datenschutz.html">Datenschutz</a>

@@ -4,7 +4,7 @@ Static pages for the iPhone app Glasen: start page, support, privacy policy and 
 
 The timer on the start page is CSS only: one animated number holds the position in the workout, and everything shown is computed from it (`style.css`). With "reduce motion" switched on, and in browsers without the CSS functions it needs, it shows a still.
 
-`images/` holds screenshots of the app without captions, 640 px wide. Replace them when Setup or the rest screen changes.
+`images/setup.webp` is a screenshot of the app without caption, 640 px wide. Replace it when Setup changes.
 
 ## Before going online
 

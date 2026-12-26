@@ -35,6 +35,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   background: var(--bone);
   color: var(--ink);
@@ -152,8 +153,9 @@ footer {
 }
 
 /*
- * The hero runs a Tabata workout like the app does: 8 rounds of 20 s work and 10 s rest, no rest after the last.
+ * The start page runs a Tabata workout like the app does: 8 rounds of 20 s work and 10 s rest, no rest after the last.
  * One animated number, --t, is the position in seconds. Everything shown is computed from it, so no script is needed.
+ * It lives on the body, whose background is the phase surface behind header and hero.
  * It starts at second 65 (round 3, 15 s left). Browsers without these functions show that moment as a still.
  */
 @property --t {
@@ -195,18 +197,21 @@ footer {
   }
 }
 
-.hero {
+.home {
   --is-work: 1;
   --done: 0.25;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  column-gap: clamp(2rem, 6vw, 6rem);
   background-color: var(--work);
+}
+
+.home > header,
+.hero {
   color: var(--bone);
 }
 
-.hero header {
-  grid-column: 1 / -1;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 6vw, 6rem);
 }
 
 .intro {
@@ -221,7 +226,7 @@ footer {
   line-height: 1.5;
 }
 
-.hero nav a {
+.home nav a {
   font-size: 1.1875rem;
   font-weight: 700;
 }
@@ -247,7 +252,7 @@ footer {
   height: 8px;
   overflow: hidden;
   border-radius: 8px;
-  background: rgb(from currentcolor r g b / 25%);
+  background: color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 .rounds i::before,
@@ -367,8 +372,8 @@ footer {
   outline-offset: 3px;
 }
 
-@supports (width: calc(1px * round(up, 1.5, 1))) and (color: rgb(from red r g b)) and selector(:has(a)) {
-  .hero {
+@supports (width: calc(1px * round(up, 1.5, 1))) and (color: color-mix(in srgb, red, blue)) and selector(:has(a)) {
+  .home {
     --second: mod(var(--t), 30);
     --is-work: clamp(0, round(up, (20 - var(--second)) / 20, 1), 1);
     --phase-left: calc(30 - var(--second) - 10 * var(--is-work));
@@ -381,7 +386,7 @@ footer {
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .hero {
+    .home {
       animation: workout 230s steps(4600) -65s infinite;
     }
 
@@ -390,30 +395,34 @@ footer {
     }
   }
 
-  .hero:has(.toggle :checked) {
+  .home:has(.toggle :checked) {
     background: repeating-linear-gradient(135deg, rgb(15 31 36 / 5%) 0 16px, transparent 16px 32px) var(--sand);
-    color: var(--ink);
     animation-play-state: paused;
   }
 
-  .hero:has(.toggle :checked) .digits {
+  .home:has(.toggle :checked) > header,
+  .home:has(.toggle :checked) .hero {
+    color: var(--ink);
+  }
+
+  .home:has(.toggle :checked) .digits {
     color: #7d6e54;
   }
 
-  .hero:has(.toggle :checked) :is(.is-work, .is-rest) {
+  .home:has(.toggle :checked) :is(.is-work, .is-rest) {
     visibility: hidden;
   }
 
-  .hero:has(.toggle :checked) .is-paused {
+  .home:has(.toggle :checked) .is-paused {
     visibility: visible;
   }
 
-  .hero:has(.toggle :checked) .toggle {
+  .home:has(.toggle :checked) .toggle {
     background: var(--work);
     color: var(--bone);
   }
 
-  .hero:has(.toggle :checked) .toggle span::before {
+  .home:has(.toggle :checked) .toggle span::before {
     content: "Weiter";
   }
 }
@@ -424,6 +433,7 @@ footer {
   align-items: center;
   gap: 2.5rem clamp(2rem, 7vw, 6rem);
   padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  background: var(--bone);
 }
 
 .band > img {
@@ -484,21 +494,47 @@ footer {
   border-radius: 2px;
 }
 
-.bar .p {
+.p {
   background: var(--oak);
 }
 
-.bar .w {
+.w {
   background: var(--work);
 }
 
-.bar .r {
+.r {
   background: var(--petrol);
 }
 
-.during {
-  grid-template-columns: minmax(0, 1fr) 19rem;
-  background: repeating-linear-gradient(135deg, rgb(15 31 36 / 5%) 0 16px, transparent 16px 32px) var(--sand);
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: -0.5rem 0 1.5rem;
+  color: var(--sand-dark);
+  font-size: 1rem;
+}
+
+.legend i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.legend i:not(:first-child) {
+  margin-left: 0.75rem;
+}
+
+.facts {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  background: var(--petrol);
+  color: var(--bone);
+}
+
+.facts h2 {
+  font-size: 1.5rem;
 }
 
 /* Help, privacy policy and legal notice */
