@@ -208,6 +208,17 @@ footer {
   color: var(--bone);
 }
 
+/* On a window taller than the page, the last band grows, so the phase surface never shows above the footer. */
+.home main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.home main > :last-child {
+  flex: 1;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
