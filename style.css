@@ -91,10 +91,6 @@ address {
 }
 
 /* Missing details. Fill them in before the pages are used in App Store Connect. */
-.nowrap {
-  white-space: nowrap;
-}
-
 mark {
   white-space: nowrap;
   padding: 0.1em 0.35em;
@@ -227,6 +223,13 @@ footer {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   column-gap: clamp(2rem, 6vw, 6rem);
+}
+
+/* Keeps the line break out of "Intervall-Timer" where the word fits beside "Ein". */
+@media (min-width: 23rem) {
+  .intro h1 span {
+    white-space: nowrap;
+  }
 }
 
 .intro {
