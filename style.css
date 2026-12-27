@@ -488,8 +488,13 @@ footer {
 
 .get {
   justify-items: center;
-  gap: 0.5rem;
+  gap: 1rem;
   text-align: center;
+}
+
+.get p {
+  max-width: 34rem;
+  text-wrap: balance;
 }
 
 /* Help, privacy policy and legal notice */
