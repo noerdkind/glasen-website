@@ -475,21 +475,28 @@ footer {
   font-size: 1.5rem;
 }
 
-.facts {
+.facts,
+.get {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
+}
+
+.facts {
   background: var(--petrol);
   color: var(--bone);
 }
 
-.facts h2 {
+.facts h2,
+.get h2 {
   font-size: 1.5rem;
 }
 
 .get {
-  justify-items: center;
-  gap: 0.5rem;
-  text-align: center;
+  align-content: start;
+}
+
+.get p {
+  text-wrap: pretty;
 }
 
 /* Help, privacy policy and legal notice */
@@ -523,7 +530,8 @@ footer {
 
 @media (max-width: 52rem) {
   .hero,
-  .facts {
+  .facts,
+  .get {
     grid-template-columns: minmax(0, 1fr);
   }
 
