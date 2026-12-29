@@ -20,6 +20,10 @@ The timer on the start page is CSS only: one animated number holds the position 
    - Support URL: <https://noerdkind.github.io/glasen-website/support.html>
    - Privacy policy URL: <https://noerdkind.github.io/glasen-website/datenschutz.html>
 
+## When the app is in the App Store
+
+In `index.html`, replace "Bald im App Store." in the hero with a link to the store page, and repeat the link as the last paragraph of the closing section (`.band.get`).
+
 ## Fonts
 
 `fonts/` holds DM Sans and Montserrat (SIL Open Font License, texts alongside), subset to the Latin characters that German needs.

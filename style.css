@@ -524,7 +524,8 @@ footer {
   font-size: 1.25rem;
 }
 
-.page p a {
+.page p a,
+.page address a {
   color: var(--petrol);
 }
 
